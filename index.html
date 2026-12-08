@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kanban UI Upgrade</title><link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<main class="page">
+<header class="hero"><h1>KANBAN UI UPGRADE</h1><p>HTML | CSS</p></header>
+<section class="board-section">
+<h2>BASIC KANBAN UI</h2>
+<div class="board basic-board" id="basicBoard">
+  <div class="board-head"><strong>Task Flow</strong><div class="board-actions"><input class="task-search" placeholder="⌕  Search tasks..." aria-label="Search basic tasks"><button class="add-task">+ Add Task</button></div></div>
+  <div class="columns basic-columns">
+    <section class="column basic-column" data-status="todo"><header><b>To Do</b><span class="count">4</span></header><div class="task-list">
+      <article class="task-card" draggable="true"><strong>Design landing page</strong><div class="task-meta"><span>▦ Jun 12</span><em class="high">High</em><span class="avatar a1">A</span></div></article>
+      <article class="task-card" draggable="true"><strong>Write documentation</strong><div class="task-meta"><span>▦ Jun 15</span><em class="medium">Medium</em><span class="avatar a2">M</span></div></article>
+      <article class="task-card" draggable="true"><strong>Plan sprint meeting</strong><div class="task-meta"><span>▦ Jun 20</span><em class="medium">Medium</em><span class="avatar a3">J</span></div></article>
+    </div></section>
+    <section class="column basic-column" data-status="progress"><header><b>In Progress</b><span class="count">3</span></header><div class="task-list">
+      <article class="task-card" draggable="true"><strong>Develop login feature</strong><div class="task-meta"><span>▦ Jun 12</span><em class="high">High</em><span class="avatar a4">D</span></div></article>
+      <article class="task-card" draggable="true"><strong>API integration</strong><div class="task-meta"><span>▦ Jun 16</span><em class="medium">Medium</em><span class="avatar a5">K</span></div></article>
+      <article class="task-card" draggable="true"><strong>Create test cases</strong><div class="task-meta"><span>▦ Jun 19</span><em class="low">Low</em><span class="avatar a6">S</span></div></article>
+      <article class="task-card" draggable="true"><strong>Fix broken links</strong><div class="task-meta"><span>▦ Jun 18</span><em class="low">Low</em><span class="avatar a2">M</span></div></article>
+      <article class="task-card" draggable="true"><strong>Build UI components</strong><div class="task-meta"><span>▦ Jun 13</span><em class="low">Low</em><span class="avatar a3">J</span></div></article>
+    </div></section>
+    <section class="column basic-column" data-status="done"><header><b>Done</b><span class="count">3</span></header><div class="task-list">
+      <article class="task-card" draggable="true"><strong>Setup project repository</strong><div class="task-meta"><span>▦ Jun 10</span><em class="low">Low</em><span class="avatar a4">D</span></div></article>
+      <article class="task-card" draggable="true"><strong>Design database schema</strong><div class="task-meta"><span>▦ Jun 11</span><em class="medium">Medium</em><span class="avatar a1">A</span></div></article>
+    </div></section>
+  </div>
+</div>
+</section>
+<div class="follow">FOLLOW FOR MORE UI INSPIRATION</div>
+<section class="board-section premium-section">
+<h2>PREMIUM KANBAN UI</h2>
+<div class="board premium-board" id="premiumBoard">
+  <div class="board-head"><strong><span class="brand-mark">✣</span> Task Flow</strong><div class="board-actions"><input class="task-search" placeholder="⌕  Search tasks..." aria-label="Search premium tasks"><button class="add-task">+ Add Task</button></div></div>
+  <div class="columns premium-columns">
+    <section class="column premium-column todo" data-status="todo"><header><span class="column-icon purple">▤</span><b>To Do</b><span class="count">3</span><button class="more" aria-label="Column options">⋮</button></header><div class="task-list"></div></section>
+    <section class="column premium-column progress" data-status="progress"><header><span class="column-icon blue">◈</span><b>In Progress</b><span class="count">4</span><button class="more" aria-label="Column options">⋮</button></header><div class="task-list">
+      <article class="premium-task-card" draggable="true"><strong>Build UI components</strong><div class="task-meta"><span>▦ Jun 13</span><em class="low">Low</em><span class="avatar a3">J</span></div><div class="task-extra">▧ 2 &nbsp; ◉ 0</div></article>
+    </div></section>
+    <section class="column premium-column review" data-status="review"><header><span class="column-icon amber">◉</span><b>Review</b><span class="count">2</span><button class="more" aria-label="Column options">⋮</button></header><div class="task-list"></div></section>
+    <section class="column premium-column done" data-status="done"><header><span class="column-icon green">✓</span><b>Done</b><span class="count">3</span><button class="more" aria-label="Column options">⋮</button></header><div class="task-list"></div></section>
+  </div>
+</div>
+</section>
+<footer>DRAG TASKS BETWEEN COLUMNS TO UPDATE THEIR STATUS</footer>
+</main>
+<dialog id="taskDialog"><form method="dialog" id="taskForm"><div class="dialog-head"><h3>Add a new task</h3><button class="close" value="cancel" aria-label="Close">×</button></div><label>Task title<input id="taskTitle" required maxlength="80" placeholder="e.g. Review homepage design"></label><div class="form-row"><label>Due date<input id="taskDate" type="date"></label><label>Priority<select id="taskPriority"><option>Low</option><option selected>Medium</option><option>High</option></select></label></div><label>Status<select id="taskStatus"><option value="todo">To Do</option><option value="progress">In Progress</option><option value="review">Review</option><option value="done">Done</option></select></label><button class="submit-task" type="submit">Create task</button></form></dialog>
+<div class="toast" role="status" aria-live="polite"></div>
+<script src="js/app.js"></script>
+</body></html>
